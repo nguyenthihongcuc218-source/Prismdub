@@ -116,7 +116,7 @@ node --test tests/polling.test.cjs
 ## 文档
 
 - [产品与代码说明](产品与代码说明.md)：功能、角色、流程、限制、数据位置、计费、安全等完整说明
-- [PRD](docs/PRD.md)：产品需求文档（第 13 节为自动化流水线）
+- [PRD](docs/PRD.md)：产品需求文档
 - [1.4.0 更新说明](CHANGELOG-1.4.0.md)
 - [界面设计简报](docs/DESIGN-BRIEF-1.4.0.md)
 
