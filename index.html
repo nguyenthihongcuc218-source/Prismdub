@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棱声 Prismdub</title>
+<meta name="description" content="棱声 Prismdub：一条中文短视频，批量译制成多国语言成片。">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3 3 20h18z"/></svg></span>
+      <span data-en="Prismdub">棱声 Prismdub</span>
+    </a>
+    <nav class="nav">
+      <a class="link" href="#pain" data-en="Before / After">痛点 → 改进</a>
+      <a class="link" href="#flow" data-en="Workflow">工作流程</a>
+      <a class="link" href="#ui" data-en="Interface">界面</a>
+      <a class="link" href="#status" data-en="Status">当前状态</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>棱声 <span class="en">Prismdub</span></h1>
+      <p class="lead" data-en="One Chinese short video, batch-dubbed into many languages.">一条中文短视频，批量译制成多国语言成片。</p>
+      <p class="sub" data-en="Like a prism splitting one beam of light into many colors, Prismdub splits one source video into Indonesian, Malay, Thai and Vietnamese versions.">像棱镜把一束光分成多种颜色，棱声把一条源视频分成印尼语、马来语、泰语、越南语版本。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/nguyenthihongcuc218-source/Prismdub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span data-en="View source">查看源码</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/nguyenthihongcuc218-source/Prismdub/blob/main/docs/PRD.md" target="_blank" rel="noopener" data-en="Read the PRD">阅读 PRD</a>
+      </div>
+      <div class="chips">
+        <span class="chip">v1.4.0</span>
+        <span class="chip" data-en="Runs locally on Windows">Windows 本机运行</span>
+        <span class="chip">Python + Flask + pywebview</span>
+      </div>
+      <div class="hero-shot">
+        <button class="shot" type="button" aria-label="View full size">
+          <img src="pipeline-board.png" width="1440" height="900" alt="流水线看板：批次进度、花费与预算、逐条质检结果" data-en-alt="Pipeline board: batch progress, spend vs. budget, per-item QC results">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pain">
+    <div class="wrap">
+      <h2 class="reveal" data-en="Pain points → Improvements">痛点 → 改进</h2>
+      <div class="compare reveal">
+        <div class="compare-head">
+          <div data-en="Before">以前</div><div></div><div class="after" data-en="With Prismdub">用棱声</div>
+        </div>
+        <div class="compare-row">
+          <div class="before" data-en="One video, one language, submitted one at a time">一条视频、一种语言，一个一个提交</div>
+          <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="after" data-en="Up to 60 videos per batch, fanned out to multiple languages at once by recipe">一个批次最多 60 条视频，按配方一次扇出多种语言</div>
+        </div>
+        <div class="compare-row">
+          <div class="before" data-en="Someone has to watch every single video">每条都要人看一遍</div>
+          <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="after" data-en="Automatic sentence-by-sentence QC; only failing items go to the review queue">逐句自动质检，只有不合格的进复核队列</div>
+        </div>
+        <div class="compare-row">
+          <div class="before" data-en="Subtitle removal and speech recognition redone for every language">擦除、识别每种语言都重做</div>
+          <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="after" data-en="Each source video is cleaned and transcribed once, then translated and dubbed per language">每条源视频只擦除、识别一次，再按语言分别翻译配音</div>
+        </div>
+        <div class="compare-row">
+          <div class="before" data-en="You only learn the cost after the run">跑完才知道花了多少</div>
+          <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="after" data-en="Preflight checks duration, format, estimated cost, budget and balance before submitting; auto-pauses when over budget">提交前预检时长、格式、预估费用、预算和余额，超预算自动暂停</div>
+        </div>
+        <div class="compare-row">
+          <div class="before" data-en="Renaming files and sorting folders by hand">手动改文件名、分文件夹</div>
+          <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="after" data-en="Named as <code>{product}_{site}_{language}</code> and exported to the matching site folder">按 <code>{商品}_{站点}_{语言}</code> 命名，导出到对应站点文件夹</div>
+        </div>
+      </div>
+      <p class="note reveal" data-en="Target users: content teams publishing product videos across multiple Southeast Asian marketplaces (inferred; to be validated through user interviews).">目标用户为面向东南亚多站点发布商品视频的内容团队（推断，待用户访谈验证）。</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="flow">
+    <div class="wrap">
+      <h2 class="reveal" data-en="Workflow">工作流程</h2>
+      <div class="flow">
+        <ol class="steps reveal">
+          <li><span class="num">01</span><div><h3 data-en="Pick a recipe">选配方</h3><p data-en="Target languages, voice and site per language, glossary, naming rule, per-batch budget">目标语言、每种语言的音色和站点、术语表、命名规则、单批预算</p></div></li>
+          <li><span class="num">02</span><div><h3 data-en="Add videos">投入视频</h3><p data-en="Local videos (up to 60 per batch) or Douyin share links (up to 20 at a time)">本地视频（单批最多 60 条）或抖音分享链接（单次最多 20 条）</p></div></li>
+          <li><span class="num">03</span><div><h3 data-en="Preflight">预检</h3><p data-en="Checks duration and format and estimates cost; videos over the 10-minute frame-cleanup limit are blocked">检查时长、格式，估算费用；超过画面清理 10 分钟上限的视频会被拦截</p></div></li>
+          <li><span class="num">04</span><div><h3 data-en="Process">处理</h3><p data-en="Frame cleanup → speech recognition (once per video) → per-language translation (glossary injected) → dubbing → compositing">画面清理 → 语音识别（每条一次）→ 按语言翻译（注入术语表）→ 配音 → 合成</p></div></li>
+          <li><span class="num">05</span><div><h3 data-en="Automatic QC">自动质检</h3><p data-en="Dub speed-up &gt; 1.3×, frame stretch &gt; 20%, ASR confidence &lt; 0.6, Chinese left in the translation, glossary term not used">配音加速 &gt; 1.3×、画面拉伸 &gt; 20%、识别置信度 &lt; 0.6、译文残留中文、术语未使用</p></div></li>
+          <li><span class="num">06</span><div><h3 data-en="Export or review">导出或复核</h3><p data-en="Passing items export to the site folder; failing ones go to “Needs review”">合格的导出到站点文件夹，不合格的进「待复核」</p></div></li>
+        </ol>
+        <div class="shot-col reveal">
+          <button class="shot" type="button" aria-label="View full size">
+            <img src="preflight.png" width="1440" height="900" loading="lazy" alt="新建批次的预检对话框：时长、格式、预估费用与预算" data-en-alt="New-batch preflight dialog: duration, format, estimated cost and budget">
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ui">
+    <div class="wrap">
+      <h2 class="reveal" data-en="Interface">界面</h2>
+      <div class="gallery">
+        <figure class="wide reveal">
+          <button class="shot" type="button" aria-label="View full size"><img src="review-editor.png" width="1440" height="900" loading="lazy" alt="复核编辑器，左边是视频预览，右边逐句改中文和译文，质检问题句高亮" data-en-alt="Review editor: video preview on the left, edit Chinese and translation sentence by sentence on the right, QC-flagged lines highlighted"></button>
+          <figcaption data-en="<strong>Review editor</strong>Video preview on the left; edit the Chinese and translation line by line on the right, with QC-flagged lines highlighted"><strong>复核编辑器</strong>左边是视频预览，右边逐句改中文和译文，质检问题句高亮</figcaption>
+        </figure>
+        <figure class="reveal">
+          <button class="shot" type="button" aria-label="View full size"><img src="recipe.png" width="1440" height="900" loading="lazy" alt="配方管理：目标语言、站点、音色、术语表、命名规则" data-en-alt="Recipe management: target languages, sites, voices, glossary, naming rule"></button>
+          <figcaption data-en="<strong>Recipes</strong>Target languages, sites, voices, glossary, naming rule"><strong>配方管理</strong>目标语言、站点、音色、术语表、命名规则</figcaption>
+        </figure>
+        <figure class="reveal">
+          <button class="shot" type="button" aria-label="View full size"><img src="workspace.png" width="1440" height="900" loading="lazy" alt="工作区首页：四步译制流程和最近成片" data-en-alt="Workspace home: the four-step dubbing flow and recent outputs"></button>
+          <figcaption data-en="<strong>Workspace</strong>The four-step dubbing flow and recent outputs"><strong>工作区首页</strong>四步译制流程和最近成片</figcaption>
+        </figure>
+        <figure class="wide reveal">
+          <button class="shot" type="button" aria-label="View full size"><img src="library.png" width="1440" height="900" loading="lazy" alt="成片库：可按语言筛选、预览、打开文件夹" data-en-alt="Video library: filter by language, preview, open folder"></button>
+          <figcaption data-en="<strong>Library</strong>Filter by language, preview, open the folder"><strong>成片库</strong>可按语言筛选、预览、打开文件夹</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="stack">
+    <div class="wrap">
+      <h2 class="reveal" data-en="Tech stack">技术栈</h2>
+      <div class="stack reveal">
+        <span>Python 3.10+</span>
+        <span>Flask <small data-en="(listens on 127.0.0.1 only)">（仅监听 127.0.0.1）</small></span>
+        <span>pywebview / Edge WebView2</span>
+        <span data-en="Vanilla HTML/CSS/JS">原生 HTML/CSS/JS</span>
+        <span>ffmpeg</span>
+        <span data-en="Alibaba Bailian DashScope <small>(ASR)</small>">阿里百炼 DashScope <small>（ASR）</small></span>
+        <span data-en="DeepSeek <small>(translation)</small>">DeepSeek <small>（翻译）</small></span>
+        <span data-en="Azure Neural TTS <small>(dubbing)</small>">Azure Neural TTS <small>（配音）</small></span>
+        <span data-en="Tencent Cloud COS / MPS">腾讯云 COS / MPS</span>
+        <span data-en="Goodline <small>(subtitle removal)</small>">Goodline <small>（去字幕）</small></span>
+        <span>PyInstaller + Inno Setup</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="status">
+    <div class="wrap">
+      <h2 class="reveal" data-en="Current status">当前状态</h2>
+      <ul class="status reveal">
+        <li><span class="ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span data-en="All 71 Python tests + 4 Node tests pass (against mocked upstream services)">71 个 Python 测试 + 4 个 Node 测试全部通过（使用模拟的上游服务）</span></li>
+        <li><span class="ic wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg></span><span data-en="Not yet acceptance-tested end to end with real videos; the packaged build has not been verified on a real Windows machine">尚未用真实视频做端到端验收，打包版尚未在真实 Windows 环境验证</span></li>
+        <li><span class="ic wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg></span><span data-en="Re-dubbing a single line and keeping background music are not supported yet (planned)">暂不支持单句重配和保留背景音乐（规划中）</span></li>
+        <li><span class="ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span data-en="The repository contains no real keys">仓库不含任何真实密钥</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <div class="title">棱声 Prismdub</div>
+      <div class="right">
+        <span class="ver">1.4.0 · 2026-12</span>
+        <a class="btn btn-primary" href="https://github.com/nguyenthihongcuc218-source/Prismdub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.370-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.770 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.770 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span data-en="View source">查看源码</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1" height="1">
+  <p></p>
+</div>
+
+<script src="scripts/main.js"></script>
+</body>
+</html>
