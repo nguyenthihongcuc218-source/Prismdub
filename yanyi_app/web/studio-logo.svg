@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="棱声 Prismdub">
+  <rect width="64" height="64" rx="15" fill="#ECEDE8"/>
+  <path d="M15 16h26v8H23v18h-8V16Z" fill="#171918"/>
+  <path d="M49 48H23v-8h18V22h8v26Z" fill="#171918"/>
+  <path d="m29 27 10 5-10 5V27Z" fill="#171918"/>
+</svg>

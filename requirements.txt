@@ -1,0 +1,6 @@
+httpx>=0.27,<1.0
+flask>=3.0
+pywebview>=5.0
+yt-dlp>=2024.1
+# 去水印上传 + 阿里 ASR 转写中转都走腾讯云 COS
+cos-python-sdk-v5>=1.9

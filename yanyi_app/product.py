@@ -1,0 +1,6 @@
+PRODUCT_NAME = "棱声"
+PRODUCT_NAME_EN = "Prismdub"
+PRODUCT_TAGLINE = "批量多语译制工作台"
+PRODUCT_SLUG = "Yingwu"
+VERSION = "1.4.0"
+DEFAULT_PORT = 8765

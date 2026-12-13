@@ -1,0 +1,295 @@
+/* ==========================================================================
+   棱声 · 组件精修（components.css）
+   最后加载的收尾层：只做打磨，不重复定义基座。
+   约定：令牌一律以 styles.css 为准，禁止引用已废弃的旧变量
+   （--surface / --surface-2 / --selected / --line-strong 等）。
+   写错变量名不会报错，只会让整条声明在计算期失效——
+   开关变空白药丸、虚线框消失都是这么来的。
+   ========================================================================== */
+
+/* ==========================================================================
+   01 · 页面级控件
+   ========================================================================== */
+.page .btn.xl {
+  min-width: 176px;
+  justify-content: center;
+}
+
+.page .btn.sm {
+  border-radius: var(--r-xs);
+}
+
+.page .icon-btn {
+  background: transparent;
+}
+
+.page .text-btn {
+  padding: 2px 1px;
+  text-underline-offset: 3px;
+}
+
+.page .text-btn:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.page .input::placeholder {
+  color: var(--subtle);
+}
+
+.page .input:disabled {
+  color: var(--subtle);
+  box-shadow: none;
+}
+
+.page .field > span > b {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.page select.input {
+  padding-right: 34px;
+}
+
+.page .hint.center {
+  text-align: center;
+}
+
+/* 位置微调行：标签与动作按钮同一行 */
+.subtitle-pos-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.subtitle-pos-row > span {
+  margin-bottom: 0;
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+}
+
+/* ==========================================================================
+   02 · 设置页与参数坞节奏
+   ========================================================================== */
+.settings > .card > h3 {
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings > .card > .hint {
+  margin-bottom: 18px;
+}
+
+.settings > .card > .card-head {
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings > .card > .card-head h3 {
+  margin-bottom: 0;
+}
+
+.settings .quota-line,
+.settings .path-line {
+  margin-top: 4px;
+}
+
+.dock-scroll > .card.soft {
+  padding: 16px 16px 18px;
+}
+
+.dock-scroll .card-head.compact {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dock-scroll .field.tight + .field.tight,
+.dock-scroll .field.tight + .toggle-list,
+.dock-scroll .toggle-list + .field.tight {
+  margin-top: 12px;
+}
+
+.dock-scroll .card.soft > .hint.tight:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   03 · 工作室浮层（搜索 / 任务 / 快捷键）
+   ========================================================================== */
+.studio-dialog-head .icon-btn {
+  width: 30px;
+  height: 30px;
+}
+
+.studio-dialog-body > :first-child {
+  margin-top: 0;
+}
+
+.studio-command-item[aria-selected="true"] {
+  background: var(--card-2);
+  border-color: var(--line);
+}
+
+.studio-command-item[aria-selected="true"] .studio-command-icon {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.studio-command-item:focus-visible,
+.studio-task-row:focus-visible,
+.studio-task-tabs button:focus-visible,
+.studio-key-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.studio-task-row-head strong {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   04 · 状态类补齐（app.js / dashboard.js 的运行时标记）
+   ========================================================================== */
+/* 流水线：updatePipeline() 写 is-done，标记与旧 done 等价 */
+.pipe.is-done b {
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-color: rgba(92, 122, 84, 0.3);
+}
+
+.pipe.is-done span {
+  color: var(--text-2);
+}
+
+/* 服务芯片：dashboard.js 用 is-off 标记未连接 */
+.status-chip.is-off {
+  color: var(--subtle);
+}
+
+.status-chip.is-off::before {
+  background: var(--line-3);
+  box-shadow: none;
+}
+
+/* 拖拽文件进入审片区 */
+.preview-stage.drag {
+  background: var(--accent-soft);
+  border-radius: var(--r);
+}
+
+/* 已有框选区域时，绘制提示退到背景 */
+.wipe-overlay.has-box .wipe-draw-hint {
+  opacity: 0.45;
+}
+
+/* 框选区域拖动中：给明确的抓取反馈 */
+.wipe-box.dragging {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-line), 0 0 0 3px var(--accent-veil);
+}
+
+.wipe-box.dragging,
+.wipe-box.dragging .wipe-handle {
+  cursor: grabbing;
+}
+
+/* 字幕条拖动中 */
+.subtitle-preview-screen.is-dragging,
+.subtitle-preview-bar.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.subtitle-preview-bar.is-dragging {
+  background: var(--accent);
+  border-color: var(--accent-2);
+}
+
+/* 危险确认：删除类操作的主按钮 */
+.btn.is-danger {
+  color: var(--err-fg);
+  background: linear-gradient(180deg, #c04a35, var(--err));
+  border-color: #9c3826;
+  box-shadow: 0 10px 22px -14px rgba(150, 50, 35, 0.9);
+}
+
+.btn.is-danger:hover {
+  background: linear-gradient(180deg, #cb5340, #a83a29);
+}
+
+/* ==========================================================================
+   05 · 成片库与列表
+   ========================================================================== */
+.library-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 200px;
+}
+
+.library-scroll.is-empty {
+  justify-content: center;
+}
+
+.library-grid.is-empty,
+.library-scroll.is-empty > #task-list {
+  width: 100%;
+}
+
+.empty-cta {
+  min-width: 132px;
+  justify-content: center;
+}
+
+.queue-row .bar {
+  min-width: 90px;
+}
+
+/* ==========================================================================
+   06 · 入场揭示（motion.js 驱动）
+   用独立的 translate 属性而非 transform：卡片自身的 3D 倾斜与悬停位移
+   都写在 transform 上，两者互不覆盖。
+   ========================================================================== */
+.motion-reveal {
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 0.42s var(--ease), translate 0.48s var(--ease);
+}
+
+.motion-reveal.is-revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   07 · 动效偏好
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .toggle::after,
+  .library-card,
+  .studio-task-row,
+  .recent-row,
+  .flow-step,
+  .wipe-follow-tabs button {
+    transition: none;
+  }
+}
